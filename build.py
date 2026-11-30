@@ -99,7 +99,7 @@ T = {
             ("informe_p2", "Minutos", "Por parte y en total, jugador a jugador."),
             ("informe_p3", "Métricas de cada jugador", "Lo de cada uno en el partido, con las métricas de vídeo si se apuntó con vídeo."),
         ],
-        "c_inf_nota": "Además: valoración de cada jugador, goles con su jugada y su quinteto, mapas de zona, cronograma, rotaciones, cuartetos y los disparos con portero-jugador y con expulsiones (y cuándo pasó). Se guarda en PDF desde el iPad o se envía por correo o WhatsApp. Apuntado en directo salen menos datos que pasando el partido en vídeo (sin zonas ni duelos).",
+        "c_inf_nota": "Además: valoración de cada jugador, el equipo con cada jugador en pista, goles con su jugada y su quinteto, mapas de zona, cronograma, rotaciones, cuartetos, quién mandó minuto a minuto y los disparos con portero-jugador y con expulsiones (y cuándo pasó). Se guarda en PDF desde el iPad o se envía por correo o WhatsApp. Apuntado en directo salen menos datos que pasando el partido en vídeo (sin zonas ni duelos).",
         "c_adapta_t": "Se adapta a tu equipo",
         "c_adapta_p": "La botonera del crono y las competiciones (duración de las partes, prórroga, tanda de penaltis) se configuran a lo que pida cada equipo. Funciona en castellano, inglés e italiano.",
         # Plataforma
@@ -220,7 +220,7 @@ T = {
             ("informe_p2", "Minutes", "By half and in total, player by player."),
             ("informe_p3", "Each player's numbers", "What each player did in the match, plus the video metrics when logged from video."),
         ],
-        "c_inf_nota": "Also: a rating for each player, goals with their play and the five on court, zone maps, timeline, rotations, groups of four and the shots with a flying goalkeeper and with red cards (and when it happened). Save it as a PDF on the iPad or send it by email or WhatsApp. A match logged live has less data than one logged from video (no zones or duels). The sample report is in Spanish; the report comes in your language.",
+        "c_inf_nota": "Also: a rating for each player, the team with each player on court, goals with their play and the five on court, zone maps, timeline, rotations, groups of four, who was on top minute by minute and the shots with a flying goalkeeper and with red cards (and when it happened). Save it as a PDF on the iPad or send it by email or WhatsApp. A match logged live has less data than one logged from video (no zones or duels). The sample report is in Spanish; the report comes in your language.",
         "c_adapta_t": "Made to suit your team",
         "c_adapta_p": "The timer's buttons and competitions (half length, extra time, penalty shoot-out) are set up to suit each team. Available in English, Spanish and Italian.",
         "p_et": "The web app",

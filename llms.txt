@@ -1,0 +1,25 @@
+# PULSO
+
+> PULSO is a system for futsal teams with two parts: a match timer for the iPad on the bench (time, substitutions, goals, fouls, shots and a PDF match report) and a web app for performance data (training load, wellness, weight, match statistics and opponent scouting).
+
+PULSO es un sistema para equipos de fútbol sala con dos piezas: un crono de partido para el iPad del banquillo (tiempo, cambios, goles, faltas, disparos e informe del partido en PDF) y una web de datos de rendimiento (carga de entrenamiento, bienestar, peso, estadísticas de partido y scouting del rival).
+
+Contacto / Contact: hola@pulso-futsal.com · +34 606 88 98 72
+
+## Español
+
+- [Portada](https://pulso-futsal.com/): PULSO · Crono de partido y plataforma de rendimiento para fútbol sala
+- [Qué es](https://pulso-futsal.com/#que-es)
+- [Crono](https://pulso-futsal.com/#crono)
+- [Plataforma](https://pulso-futsal.com/#plataforma)
+- [Cómo funciona](https://pulso-futsal.com/#como-funciona)
+- [Contacto](https://pulso-futsal.com/#contacto)
+
+## English
+
+- [Home](https://pulso-futsal.com/en/): PULSO · Match timer and performance platform for futsal
+- [What it is](https://pulso-futsal.com/en/#que-es)
+- [Timer](https://pulso-futsal.com/en/#crono)
+- [Web app](https://pulso-futsal.com/en/#plataforma)
+- [How it works](https://pulso-futsal.com/en/#como-funciona)
+- [Contact](https://pulso-futsal.com/en/#contacto)

@@ -15,6 +15,22 @@ DOMINIO = "https://pulso-futsal.com"
 # Correo de contacto de PULSO (Zoho, desde el 16/11/2026).
 CORREO_PULSO = "hola@pulso-futsal.com"
 CORREO = CORREO_PULSO
+# Teléfono de contacto, escrito como TEXTO en el pie (1/12/2026: legibilidad para IA).
+TELEFONO = "+34 606 88 98 72"
+TELEFONO_TEL = "+34606889872"
+
+# Descripciones para los datos estructurados (JSON-LD) y /llms.txt.
+# Neutras a propósito: ni club real ni jugadores.
+DESC_LD = {
+    "es": ("PULSO es un sistema para equipos de fútbol sala con dos piezas: un crono de partido "
+           "para el iPad del banquillo (tiempo, cambios, goles, faltas, disparos e informe del "
+           "partido en PDF) y una web de datos de rendimiento (carga de entrenamiento, bienestar, "
+           "peso, estadísticas de partido y scouting del rival)."),
+    "en": ("PULSO is a system for futsal teams with two parts: a match timer for the iPad on the "
+           "bench (time, substitutions, goals, fouls, shots and a PDF match report) and a web app "
+           "for performance data (training load, wellness, weight, match statistics and opponent "
+           "scouting)."),
+}
 
 LOGO = ('<svg viewBox="0 0 120 64" aria-hidden="true" focusable="false">'
         '<ellipse cx="60" cy="32" rx="55" ry="27" fill="none" stroke="#0b2545" stroke-width="5"/>'
@@ -167,6 +183,7 @@ T = {
         "k_persona": "Arkaitz Sisniega · Preparador físico de Inter JP Financial · Experto en entrenamiento y datos de rendimiento",
         "pie": "PULSO · En uso en Inter JP Financial",
         "pie2": "Capturas de la demo, con datos inventados.",
+        "pie_contacto": "Contacto",
         "marcas": "Los escudos de Inter JP Financial y de JP Financial solo indican el club en el que se usa PULSO. PULSO es un proyecto independiente de Arkaitz Sisniega: ni el club ni su patrocinador lo comercializan ni lo respaldan comercialmente.",
         "l_aviso": "Aviso legal", "l_priv": "Privacidad", "f_aviso": "aviso-legal.html", "f_priv": "privacidad.html", "volver": "Volver a la página principal",
         "ampliar": "(se abre a tamaño completo)",
@@ -284,6 +301,7 @@ T = {
         "k_persona": "Arkaitz Sisniega · Strength and conditioning coach at Inter JP Financial · Expert in training and performance data",
         "pie": "PULSO · In use at Inter JP Financial",
         "pie2": "Demo screens, with invented data.",
+        "pie_contacto": "Contact",
         "marcas": "The Inter JP Financial and JP Financial crests only show the club where PULSO is used. PULSO is an independent project by Arkaitz Sisniega: neither the club nor its sponsor sells or commercially endorses it.",
         "l_aviso": "Legal notice", "l_priv": "Privacy", "f_aviso": "legal-notice.html", "f_priv": "privacy.html", "volver": "Back to the home page",
         "ampliar": "(opens full size)",
@@ -307,6 +325,80 @@ def figura(ruta, titulo, texto, t, clase=""):
     return (f'<figure class="{clase}"><a href="{t["pref"]}{ruta}" target="_blank" rel="noopener" '
             f'aria-label="{escape(titulo)} {t["ampliar"]}">{img(ruta, titulo + ". " + texto, t["pref"])}</a>'
             f'<figcaption><strong>{escape(titulo)}</strong><span>{escape(texto)}</span></figcaption></figure>')
+
+
+def jsonld(t):
+    """Datos estructurados schema.org (Organization + SoftwareApplication) de la portada."""
+    import json
+    L = t["lang"]
+    url = DOMINIO + ("/" if L == "es" else "/en/")
+    org_id = DOMINIO + "/#organizacion"
+    datos = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": org_id,
+                "name": "PULSO",
+                "url": DOMINIO + "/",
+                "logo": DOMINIO + "/apple-touch-icon.png",
+                "email": CORREO,
+                "telephone": TELEFONO,
+                "description": DESC_LD[L],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "sales",
+                    "email": CORREO,
+                    "telephone": TELEFONO,
+                    "availableLanguage": ["es", "en"],
+                },
+            },
+            {
+                "@type": "WebSite",
+                "@id": DOMINIO + "/#web",
+                "name": "PULSO",
+                "url": url,
+                "inLanguage": L,
+                "publisher": {"@id": org_id},
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "PULSO",
+                "url": url,
+                "image": DOMINIO + "/apple-touch-icon.png",
+                "description": DESC_LD[L],
+                "inLanguage": L,
+                "applicationCategory": "SportsApplication",
+                "operatingSystem": "iPadOS, Web",
+                "publisher": {"@id": org_id},
+            },
+        ],
+    }
+    return json.dumps(datos, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+def llms_txt():
+    """/llms.txt: qué es PULSO y sus páginas, en los dos idiomas."""
+    es, en = T["es"], T["en"]
+    sec = lambda t, base: "\n".join(f"- [{n}]({base}#{a})" for a, n in t["nav"])
+    return f"""# PULSO
+
+> {DESC_LD["en"]}
+
+{DESC_LD["es"]}
+
+Contacto / Contact: {CORREO} · {TELEFONO}
+
+## Español
+
+- [Portada]({DOMINIO}/): {es["title"]}
+{sec(es, DOMINIO + "/")}
+
+## English
+
+- [Home]({DOMINIO}/en/): {en["title"]}
+{sec(en, DOMINIO + "/en/")}
+"""
 
 
 def pagina(t):
@@ -349,6 +441,9 @@ def pagina(t):
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
 <link rel="stylesheet" href="{p}styles.css">
+<script type="application/ld+json">
+{jsonld(t)}
+</script>
 </head>
 <body>
 <a class="salto" href="#contenido">{t["saltar"]}</a>
@@ -462,6 +557,7 @@ def pagina(t):
   <div class="envoltura">
     <span>{t["pie"]}</span>
     <span>{t["pie2"]}</span>
+    <span class="contacto-pie">{t["pie_contacto"]}: <a href="mailto:{CORREO}">{CORREO}</a> · <a href="tel:{TELEFONO_TEL}">{TELEFONO}</a></span>
     {idioma}
     <p class="marcas">{escape(t["marcas"])}</p>
   </div>
@@ -605,6 +701,7 @@ if __name__ == "__main__":
     (RAIZ / "en").mkdir(exist_ok=True)
     (RAIZ / "en" / "index.html").write_text(pagina(T["en"]), encoding="utf-8")
     (RAIZ / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    (RAIZ / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     for L in ("es", "en"):
         # 16/11/2026: sin páginas legales, como arsis.run (decisión de Arkaitz).
         # Se reactivan cuando exista la SL: descomentar y rellenar LEGAL.

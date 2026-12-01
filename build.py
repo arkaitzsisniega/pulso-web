@@ -184,7 +184,7 @@ T = {
         "pie": "PULSO · En uso en Inter JP Financial",
         "pie2": "Capturas de la demo, con datos inventados.",
         "pie_contacto": "Contacto",
-        "marcas": "Los escudos de Inter JP Financial y de JP Financial solo indican el club en el que se usa PULSO. PULSO es un proyecto independiente de Arkaitz Sisniega: ni el club ni su patrocinador lo comercializan ni lo respaldan comercialmente.",
+        "marcas": "El escudo de Inter JP Financial solo indica el club en el que se usa PULSO. PULSO es un proyecto independiente de Arkaitz Sisniega: ni el club ni su patrocinador lo comercializan ni lo respaldan comercialmente.",
         "l_aviso": "Aviso legal", "l_priv": "Privacidad", "f_aviso": "aviso-legal.html", "f_priv": "privacidad.html", "volver": "Volver a la página principal",
         "ampliar": "(se abre a tamaño completo)",
         "desliza": "Desliza para ver más →",
@@ -302,7 +302,7 @@ T = {
         "pie": "PULSO · In use at Inter JP Financial",
         "pie2": "Demo screens, with invented data.",
         "pie_contacto": "Contact",
-        "marcas": "The Inter JP Financial and JP Financial crests only show the club where PULSO is used. PULSO is an independent project by Arkaitz Sisniega: neither the club nor its sponsor sells or commercially endorses it.",
+        "marcas": "The Inter JP Financial crest only shows the club where PULSO is used. PULSO is an independent project by Arkaitz Sisniega: neither the club nor its sponsor sells or commercially endorses it.",
         "l_aviso": "Legal notice", "l_priv": "Privacy", "f_aviso": "legal-notice.html", "f_priv": "privacy.html", "volver": "Back to the home page",
         "ampliar": "(opens full size)",
         "desliza": "Swipe to see more →",
@@ -471,7 +471,7 @@ def pagina(t):
       </div>
       <div class="aval">
         <p><strong>{t["aval_t"]}</strong>{t["aval_p"]}</p>
-        <div class="aval-logos">{img("img/inter.webp", "Escudo de Inter fútbol sala", p, "inter")}{img("img/jp_financial.webp", "Logo de JP Financial", p, "jp")}</div>
+        <div class="aval-logos">{img("img/inter.webp", "Escudo de Inter fútbol sala", p, "inter")}</div>
       </div>
     </div>
     <div class="escena">

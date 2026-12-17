@@ -12,6 +12,10 @@ Después de tocarlos:
 /usr/bin/python3 build.py
 ```
 
+Portada-escaparate (17/12/2026, rama `escaparate`): cabecera fija con «Ver demo» (demo.pulso-futsal.com) y «Entrar»;
+secciones Qué hace · Cómo funciona · Seguridad y datos · Paquetes (sin precios) · Contacto.
+`entrar/` y `en/entrar/` son una página provisional «Próximamente» que la fase 2 sustituye por la puerta de verdad.
+
 Las capturas están en `img/es/` e `img/en/` (WebP, todas de la demo con datos inventados).
 Estilos en `styles.css`. `previews/` son capturas de la página completa para revisarla; no hace falta publicarlas.
 

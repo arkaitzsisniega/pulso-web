@@ -9,17 +9,17 @@ Contacto / Contact: hola@pulso-futsal.com · +34 606 88 98 72
 ## Español
 
 - [Portada](https://pulso-futsal.com/): PULSO · Crono de partido y plataforma de rendimiento para fútbol sala
-- [Qué es](https://pulso-futsal.com/#que-es)
-- [Crono](https://pulso-futsal.com/#crono)
-- [Plataforma](https://pulso-futsal.com/#plataforma)
+- [Qué hace](https://pulso-futsal.com/#que-hace)
 - [Cómo funciona](https://pulso-futsal.com/#como-funciona)
+- [Seguridad](https://pulso-futsal.com/#seguridad)
+- [Paquetes](https://pulso-futsal.com/#paquetes)
 - [Contacto](https://pulso-futsal.com/#contacto)
 
 ## English
 
 - [Home](https://pulso-futsal.com/en/): PULSO · Match timer and performance platform for futsal
-- [What it is](https://pulso-futsal.com/en/#que-es)
-- [Timer](https://pulso-futsal.com/en/#crono)
-- [Web app](https://pulso-futsal.com/en/#plataforma)
+- [What it does](https://pulso-futsal.com/en/#que-hace)
 - [How it works](https://pulso-futsal.com/en/#como-funciona)
+- [Security](https://pulso-futsal.com/en/#seguridad)
+- [Plans](https://pulso-futsal.com/en/#paquetes)
 - [Contact](https://pulso-futsal.com/en/#contacto)

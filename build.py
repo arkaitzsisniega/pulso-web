@@ -64,248 +64,217 @@ def mailto(asunto, cuerpo):
     return f"mailto:{CORREO}?subject={quote(asunto)}&body={quote(cuerpo)}"
 
 
+# Demo pública de PULSO (pide su clave de demo, como hoy).
+DEMO_URL = "https://demo.pulso-futsal.com"
+# WhatsApp de contacto (mismo número que el teléfono).
+WA_NUM = "34606889872"
+
+ICONOS.update({
+    "reloj": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+    "servidor": '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    "pantalla": '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    "candado": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    "salud": '<path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4.5 7.3 4.5c2 0 3.5 1.2 4.7 2.8 1.2-1.6 2.7-2.8 4.7-2.8 3.3 0 5.7 3.3 4.3 7-2 5-9 9.5-9 9.5z"/>',
+    "europa": '<circle cx="12" cy="12" r="9"/><path d="M12 6.5v.01M15.9 8.1v.01M17.5 12v.01M15.9 15.9v.01M12 17.5v.01M8.1 15.9v.01M6.5 12v.01M8.1 8.1v.01"/>',
+    "casa": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "entrar": '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3 12h12M11 8l4 4-4 4"/>',
+    "ojo": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+})
+
 T = {
     "es": {
         "lang": "es", "otro": "en", "ruta_otro": "en/", "pref": "",
         "title": "PULSO · Crono de partido y plataforma de rendimiento para fútbol sala",
-        "desc": "PULSO: el crono de partido para el iPad y la web de rendimiento físico, partido y scouting. Usada en Inter JP Financial.",
+        "desc": "PULSO: el crono de partido para el iPad y la web del cuerpo técnico con estadísticas, informes, carga del jugador y scouting. En uso en Inter JP Financial.",
         "saltar": "Saltar al contenido",
-        "nav": [("que-es", "Qué es"), ("crono", "Crono"), ("plataforma", "Plataforma"), ("como-funciona", "Cómo funciona"), ("contacto", "Contacto")],
+        "nav": [("que-hace", "Qué hace"), ("como-funciona", "Cómo funciona"), ("seguridad", "Seguridad"), ("paquetes", "Paquetes"), ("contacto", "Contacto")],
         "menu": "Menú",
-        "etiqueta": "Fútbol sala · rendimiento y partido",
+        "ver_demo": "Ver demo", "entrar": "Entrar",
+        "etiqueta": "Fútbol sala · partido y rendimiento",
         "h1": "El partido y el físico de tu equipo, <em>en un solo sitio</em>.",
-        "entradilla": "Un crono de partido para el iPad del banquillo y una web con la carga, el peso y el bienestar de cada jugador, las estadísticas de cada partido y el scouting de cada rival.",
-        "cta1": "Solicita la demo", "cta2": "Cómo funciona",
+        "entradilla": "Un crono de partido para el iPad del banquillo y una web para el cuerpo técnico con las estadísticas, los informes, la carga de cada jugador y el scouting de cada rival.",
+        "demo_nota": "La demo tiene jugadores y partidos inventados y pide una clave: <a href=\"{m}\">pídenosla</a>.",
         "aval_t": "En uso en Inter JP Financial",
-        "aval_p": "Se usa cada semana en el club, en los entrenos y en los partidos.",
+        "aval_p": "Creado por Arkaitz Sisniega, preparador físico del club. Se usa cada semana en entrenos y partidos.",
+        "alt_inter": "Escudo de Inter fútbol sala",
         "alt_hero_ipad": "El crono de PULSO en un iPad durante un partido: reloj, marcador y minutos de cada jugador en pista",
         "alt_hero_web": "Semáforo del equipo en la web de PULSO",
-        # Qué es
-        "q_h": "Qué es PULSO",
-        "q_p": "Dos herramientas pensadas para el cuerpo técnico de un equipo de fútbol sala. Se contratan por separado y, juntas, se hablan: lo que apuntas en el crono pasa a la web.",
-        "q_crono_t": "El crono de partido",
-        "q_crono_p": "En el iPad del banquillo. Tú apuntas el partido y el informe sale solo.",
-        "q_crono_l": ["Minutos y rotaciones de cada jugador", "Goles con su jugada y su quinteto", "Informe en PDF al acabar"],
-        "q_web_t": "La plataforma web",
-        "q_web_p": "El físico y el partido de tu equipo, en una sola web.",
-        "q_web_l": ["Carga, peso y bienestar de cada jugador", "Estadísticas de cada partido y de la temporada", "Scouting de cada rival"],
-        "q_ver": "Ver más",
-        "q_nota": "Todas las capturas de esta página son de la demo, con jugadores, partidos y rivales inventados.",
-        # Crono
-        "c_et": "El crono de partido",
-        "c_h": "Tú apuntas el partido. El informe sale solo.",
-        "c_p": "El crono y la estadística de futsal para tu banquillo, en un iPad. Sin papeles que pasar a limpio después del partido.",
-        "c_v": [("Un iPad", "Es todo lo que necesitas en el banquillo."), ("Sin cobertura", "Internet solo la primera vez. En el partido, no hace falta."), ("Sin instalar", "Ninguna tienda de apps. Se abre una dirección y ya está.")],
-        "c_caps": [
-            ("02_nuevo", "Preparar el partido", "Rival, convocados y los cinco que salen. La competición fija la duración y la prórroga."),
-            ("03_directo", "El partido en directo", "Reloj, marcador y faltas arriba. En pista, cuánto lleva cada uno. En el banquillo, cuánto descansa. Con un expulsado, la barra dice cuánto falta y en qué minuto vuelve."),
-            ("05_jugador", "Tocas a un jugador", "Robo, corte, pérdida, disparo, falta o tarjeta. Y el cambio, en la misma ventana. Aquí, en modo Sol: claro, para pabellones con mucha luz."),
-            ("04_gol", "Apuntar un gol", "Goleador, asistente y jugada. Quién estaba en pista se guarda solo: ya tienes el quinteto del gol."),
-            ("03b_pj_rival", "Su portero-jugador, con un botón", "Cuando el rival saca portero-jugador se toca «PJ RIVAL». El informe cuenta los disparos de ese rato, los de nuestro portero-jugador y los de cada expulsión, y dice cuándo pasó."),
-            ("06_resumen", "El resumen, en cualquier momento", "En mitad del partido o en el descanso: disparos de los dos equipos, pérdidas y recuperaciones."),
-            ("09_cronograma", "Cronograma", "Quién estuvo en pista en cada minuto, con goles, faltas y disparos encima."),
-            ("10_disparos_mapa", "Mapas de disparo", "Desde dónde se tira y a qué parte de la portería. Con el partido pasado en vídeo."),
-            ("10c_disparos_2t", "Al acabar: total, 1.ª o 2.ª parte", "Cada pestaña del resumen se ve en total, solo la 1.ª parte o solo la 2.ª. Aquí, los disparos de la 2.ª parte."),
-            ("13_totales", "Totales de la temporada", "Todos los partidos sumados, en el propio iPad: toda la temporada, solo la liga o los partidos que elijas. Con copia de seguridad para pasarlo a otro."),
-            ("15_totales_jugador", "Cada jugador, en seis pestañas", "Resumen, ataque, defensa, porteros, disciplina y situaciones. En total, por partido o por cada 40 minutos."),
+        # Qué hace
+        "qh_h": "Qué hace PULSO",
+        "qh_p": "Cuatro cosas que el cuerpo técnico hace cada semana, en un mismo sistema. Lo que apuntas en el crono pasa a la web.",
+        "en_los_dos": "Básico y Premium", "solo_premium": "Premium",
+        "qh": [
+            ("crono", "reloj", "basico", "Crono de partido",
+             "En el iPad del banquillo. Apuntas el partido mientras se juega y, al acabar, el informe ya está hecho.",
+             ["Minutos y rotaciones de cada jugador, en directo", "Goles con su jugada y el quinteto que estaba en pista", "Sin cobertura y sin instalar nada: se abre una dirección y listo"],
+             "img/{L}/crono_09_cronograma.webp", "ipad"),
+            ("estadisticas", "papel", "basico", "Estadísticas e informes",
+             "Cada partido y la temporada entera, en la web. El informe del partido, en PDF con un botón.",
+             ["Disparos, pérdidas, recuperaciones y faltas, a favor y en contra", "Desde qué zona se tira y a qué parte de la portería", "Totales de la temporada, jugador a jugador"],
+             "img/{L}/web_24_zonas_partido.webp", "web"),
+            ("carga", "pulso", "premium", "Carga y estado del jugador",
+             "Quién está fresco y a quién hay que mirar primero, en una sola pantalla.",
+             ["Carga de entrenamiento: esfuerzo percibido × minutos", "Bienestar y peso, que los jugadores responden desde el móvil", "Semáforo del equipo y ficha de cada jugador"],
+             "img/{L}/web_01_semaforo.webp", "web"),
+            ("scouting", "lupa", "premium", "Scouting de rivales",
+             "El rival, antes del partido: cómo marca, quién tira y a dónde.",
+             ["Cómo marca cada rival: banda, córner, contraataque, 5x4…", "Penaltis y 10 metros: quién tira, quién para y a qué zona", "Informe del rival en PDF antes de cada partido"],
+             "img/{L}/web_40_scout_comparativa.webp", "web"),
         ],
-        "c_inf_h": "El informe del partido", "c_inf_s": "Un botón y lo tienes en PDF",
-        "c_inf": [
-            ("informe_p1", "Portada", "Marcador, cifras clave y estadísticas comparadas con el rival. Debajo de cada cifra, su reparto por partes."),
-            ("informe_p2", "Minutos", "Por parte y en total, jugador a jugador."),
-            ("informe_p3", "Métricas de cada jugador", "Lo de cada uno en el partido, con las métricas de vídeo si se apuntó con vídeo."),
-        ],
-        "c_inf_nota": "Además: valoración de cada jugador, el equipo con cada jugador en pista, goles con su jugada y su quinteto, mapas de zona, cronograma, rotaciones, cuartetos, quién mandó minuto a minuto y los disparos con portero-jugador y con expulsiones (y cuándo pasó). Se guarda en PDF desde el iPad o se envía por correo o WhatsApp. Apuntado en directo salen menos datos que pasando el partido en vídeo (sin zonas ni duelos).",
-        "c_adapta_t": "Se adapta a tu equipo",
-        "c_adapta_p": "La botonera del crono y las competiciones (duración de las partes, prórroga, tanda de penaltis) se configuran a lo que pida cada equipo. Funciona en castellano, inglés e italiano.",
-        # Plataforma
-        "p_et": "La plataforma web",
-        "p_h": "El físico y el partido de tu equipo. En una sola web.",
-        "p_p": "Carga, peso y bienestar de cada jugador. Estadísticas de cada partido y de la temporada. Scouting de cada rival. Desde el ordenador o el móvil.",
-        "p_v": [("Carga objetiva", "La de los acelerómetros que use el club, si los usa (es opcional). Sin aparato, Borg × minutos."), ("Desde el móvil", "Los jugadores responden antes y después de entrenar. Sin instalar nada."), ("El rival, al detalle", "Cómo marca, quién tira sus penaltis y a dónde, y su portero-jugador.")],
-        "p_fis_h": "Rendimiento físico", "p_fis_s": "Cada entreno, cada jugador",
-        "p_fis": [
-            ("01_semaforo", "El semáforo del equipo", "Una tarjeta por jugador: ACWR, carga reciente, bienestar y peso. El color dice a quién mirar primero."),
-            ("02_acwr", "Carga aguda y crónica (ACWR)", "Carga de 7 días frente a la de 28, toda la temporada, con las zonas de riesgo marcadas."),
-            ("03_ficha", "La ficha del jugador", "Su semáforo, su ACWR, su carga, su bienestar y su peso, con una lectura rápida."),
-            ("05_carga_reciente", "¿Quién va más cargado?", "La carga reciente de cada jugador frente a la media del equipo. Y la monotonía y la fatiga de la semana."),
-            ("11_well_heatmap", "Bienestar diario", "Sueño, fatiga, molestias y ánimo, sumados de 4 a 20. El rojo salta a la vista. Y el peso antes y después de cada sesión."),
-            ("14_disponibilidad", "Participación y disponibilidad", "Disponible, lesión, selección, ausencia o descanso, sesión a sesión."),
-        ],
-        "p_par_h": "Partido, temporada y scouting", "p_par_s": "Cada partido, cada rival",
-        "p_par": [
-            ("20_partido", "Cada partido, de un vistazo", "Marcador, disparos, pérdidas y recuperaciones. Y el informe en PDF con un botón."),
-            ("24_zonas_partido", "Zonas y portería", "Desde dónde se marca y a qué parte de la portería, a favor y en contra."),
-            ("30_pases", "Mapa de pases de gol", "De dónde sale cada pase de gol y cada asistencia, y dónde acaba."),
-            ("25_eficiencia", "La temporada, jugador a jugador", "Goles, asistencias y +/- en pista, normalizados a 40 minutos."),
-            ("40_scout_comparativa", "Scouting de rivales", "Cómo marca cada rival, por origen del gol: banda, córner, contraataque, 5x4…"),
-            ("44_pen_equipo", "Penaltis y 10 metros", "Quién tira, quién para y a qué zona. Con filtros por club y por jugador."),
-        ],
-        "p_inf_t": "Informes en PDF con un botón",
-        "p_inf_p": "El informe del partido y, antes de cada partido, el informe del rival con dos hojas sueltas: una para nuestros porteros y otra para nuestros lanzadores. Todo lo que llega del crono se puede corregir después en la web.",
-        # Por qué
-        "b_h": "Por qué PULSO",
-        "b_p": "Se usa cada semana en un club de élite y se ha ido puliendo con lo que pide el banquillo.",
-        "b": [
-            ("banquillo", "Nace en un banquillo", "La ha diseñado el preparador físico de Inter JP Financial y se usa en el club entreno a entreno y partido a partido."),
-            ("papel", "Sin pasar nada a limpio", "Lo que se apunta en el partido ya es el informe. Lo que responden los jugadores ya está en la web."),
-            ("pulso", "Decisiones con datos", "El semáforo dice a quién mirar primero: carga, bienestar y peso en una sola pantalla."),
-            ("lupa", "El rival, antes del partido", "Cómo marca, quién tira y a dónde, y cómo se coloca su portero."),
-            ("ajustes", "A la medida del club", "Botonera, competiciones, escudo, colores e idioma (castellano, inglés o italiano)."),
-            ("escudo", "Tus datos, bien guardados", "Los custodiamos nosotros, conforme al RGPD. Cada equipo, con su propio acceso."),
-        ],
+        "qh_nota": "Todas las capturas son de la demo, con jugadores, partidos y rivales inventados.",
         # Cómo funciona
         "f_h": "Cómo funciona",
-        "f_p": "Tres pasos. Vosotros nos contáis cómo es vuestro club y nosotros lo dejamos listo.",
+        "f_p": "Tres pasos y nada que pasar a limpio.",
         "f": [
-            ("Alta del club", "Nos dais lo básico: escudo, colores, plantilla, competiciones y quién lo va a usar. Elegís crono, web o los dos."),
-            ("Nosotros lo montamos", "Configuramos vuestro crono y vuestra web, cargamos la plantilla y enseñamos a usarlo a quien lo vaya a llevar."),
-            ("El club lo usa", "Desde el primer partido y el primer entreno. Cualquier duda o ajuste, nos lo decís y lo cambiamos."),
+            ("ipad", "El club usa el crono en el iPad", "En el banquillo, durante el partido. No hace falta cobertura: el iPad lo guarda todo."),
+            ("servidor", "Los datos quedan guardados en el servidor", "En cuanto el iPad tiene internet, el partido se guarda en nuestro servidor. Si un iPad se rompe, no se pierde nada."),
+            ("pantalla", "El cuerpo técnico lo ve en su web", "Desde el ordenador o el móvil, cada uno con su acceso: estadísticas, informes y, en Premium, la carga y el scouting."),
         ],
-        "f_cust_t": "Los datos los custodiamos nosotros",
-        "f_cust_p": "Tratamos los datos del club conforme al RGPD (Reglamento General de Protección de Datos). Cada equipo tiene su propia contraseña y solo ve lo suyo.",
+        "f_alta": "Para empezar, nos mandáis un Excel con el escudo, la plantilla y quién lo va a usar. Nosotros lo dejamos todo listo y enseñamos a usarlo.",
+        # Seguridad
+        "s_h": "Seguridad y datos",
+        "s_p": "Los datos de tu club son de tu club. Nosotros los guardamos y los cuidamos.",
+        "s": [
+            ("casa", "Cada club, en su espacio", "Su web, su dirección y sus datos, separados de los de cualquier otro club."),
+            ("europa", "Servidores en la Unión Europea", "La web y la copia de los partidos están en Alemania. Tratamos los datos conforme al RGPD."),
+            ("candado", "Acceso personal", "Cada persona entra con su correo y su contraseña. Desde un aparato nuevo, le pedimos además un código por correo."),
+            ("salud", "La salud, solo para quien toca", "Los datos médicos solo los ve quien el club decida. Para abrir el detalle de una lesión se vuelve a pedir la contraseña."),
+        ],
+        "s_web": "Esta web no usa cookies ni analítica y no tiene formularios: si nos escribes, es por correo o por WhatsApp.",
+        # Paquetes
+        "pq_h": "Paquetes",
+        "pq_p": "Dos paquetes. El precio depende del club y de lo que necesite: pregúntanos sin compromiso.",
+        "pq": [
+            ("Básico", "Para el partido", ["Crono de partido en el iPad", "Informe del partido en PDF", "Estadísticas de cada partido en la web", "Totales de la temporada, jugador a jugador", "Copia de cada partido en el servidor"]),
+            ("Premium", "Todo el día a día", ["Todo lo del Básico", "Carga de entrenamiento, bienestar y peso", "Lesiones y salud", "Scouting de rivales, penaltis y 10 metros", "Calendario, planificación y tareas de entrenamiento"]),
+        ],
+        "pq_dest": "El más completo",
+        "pq_nota": "Los dos se adaptan a tu club: escudo, colores y competiciones. El crono funciona en castellano, inglés e italiano.",
+        "pq_boton": "Pedir información",
         # Contacto
-        "k_h": "Contacta con nosotros",
+        "k_h": "Hablemos",
         "k_p": "Cuéntanos tu club y te enseñamos PULSO. Sin compromiso.",
-        "k_demo_t": "Solicita acceso a la demo",
-        "k_demo_p": "Pruébalo con datos inventados: el crono en tu iPad y la web en el ordenador o el móvil. Escríbenos y te mandamos el acceso.",
-        "k_demo_b": "Pedir acceso a la demo",
-        "k_demo_asunto": "PULSO: solicitud de acceso a la demo",
-        "k_demo_cuerpo": "Hola, Arkaitz:\n\nMe gustaría probar la demo de PULSO.\n\nClub:\nEquipo / categoría:\nMi cargo:\nMe interesa: crono / web / los dos\n\nGracias.",
-        "k_hab_t": "Hablemos",
-        "k_hab_p": "Escríbenos y te respondemos lo antes posible.",
-        "k_correo": "Escríbenos",
+        "k_demo_t": "Prueba la demo",
+        "k_demo_p": "Un club inventado, con sus jugadores, partidos y rivales, para verlo todo por dentro. Pide la clave y entra.",
+        "k_demo_clave": "Pedir la clave",
+        "k_demo_asunto": "PULSO: clave de la demo",
+        "k_demo_cuerpo": "Hola, Arkaitz:\n\nMe gustaría probar la demo de PULSO.\n\nClub:\nEquipo / categoría:\nMi cargo:\n\nGracias.",
+        "k_hab_t": "Escríbenos o llámanos",
+        "k_hab_p": "Te respondemos lo antes posible.",
+        "k_correo": "Correo",
         "k_correo_asunto": "Información sobre PULSO",
         "k_correo_cuerpo": "Hola, Arkaitz:\n\nMe gustaría recibir información sobre PULSO.\n\nClub:\nEquipo / categoría:\n\nGracias.",
         "k_wa": "WhatsApp",
         "k_wa_texto": "Hola, Arkaitz. Me gustaría recibir información sobre PULSO.",
-        "k_tel": "o llama al",
-        "k_persona": "Arkaitz Sisniega · Preparador físico de Inter JP Financial · Experto en entrenamiento y datos de rendimiento",
-        "pie": "PULSO · En uso en Inter JP Financial",
+        "k_tel": "Teléfono",
+        "k_persona": "Arkaitz Sisniega · Preparador físico de Inter JP Financial",
+        "pie": "Creado por Arkaitz Sisniega · En uso en Inter JP Financial",
         "pie2": "Capturas de la demo, con datos inventados.",
         "pie_contacto": "Contacto",
         "marcas": "El escudo de Inter JP Financial solo indica el club en el que se usa PULSO. PULSO es un proyecto independiente de Arkaitz Sisniega: ni el club ni su patrocinador lo comercializan ni lo respaldan comercialmente.",
         "l_aviso": "Aviso legal", "l_priv": "Privacidad", "f_aviso": "aviso-legal.html", "f_priv": "privacidad.html", "volver": "Volver a la página principal",
         "ampliar": "(se abre a tamaño completo)",
-        "desliza": "Desliza para ver más →",
+        # /entrar (provisional: la fase 2 la sustituye por la puerta de verdad)
+        "e_title": "Entrar · PULSO",
+        "e_et": "Acceso para clubes",
+        "e_h": "Próximamente: acceso personal para clubes",
+        "e_p": "Muy pronto, cada persona de un club podrá entrar aquí con su correo y su contraseña y llegar directamente a la web de su club.",
+        "e_p2": "Si tu club ya usa PULSO, de momento entra por la dirección de tu club, como hasta ahora.",
+        "e_volver": "Volver a la portada",
     },
     "en": {
         "lang": "en", "otro": "es", "ruta_otro": "../", "pref": "../",
         "title": "PULSO · Match timer and performance platform for futsal",
-        "desc": "PULSO: the match timer for the iPad and the web app for fitness, matches and scouting. Used at Inter JP Financial.",
+        "desc": "PULSO: the match timer for the iPad and the coaching staff's web app with stats, reports, player load and scouting. In use at Inter JP Financial.",
         "saltar": "Skip to content",
-        "nav": [("que-es", "What it is"), ("crono", "Timer"), ("plataforma", "Web app"), ("como-funciona", "How it works"), ("contacto", "Contact")],
+        "nav": [("que-hace", "What it does"), ("como-funciona", "How it works"), ("seguridad", "Security"), ("paquetes", "Plans"), ("contacto", "Contact")],
         "menu": "Menu",
-        "etiqueta": "Futsal · performance and matches",
+        "ver_demo": "View demo", "entrar": "Log in",
+        "etiqueta": "Futsal · matches and performance",
         "h1": "Your team's matches and fitness, <em>all in one place</em>.",
-        "entradilla": "A match timer for the iPad on the bench and a web app with each player's load, weight and wellness, stats for every match and scouting for every opponent.",
-        "cta1": "Request the demo", "cta2": "How it works",
+        "entradilla": "A match timer for the iPad on the bench and a web app for the coaching staff with stats, reports, each player's load and scouting for every opponent.",
+        "demo_nota": "The demo has invented players and matches and needs a password: <a href=\"{m}\">ask us for it</a>.",
         "aval_t": "In use at Inter JP Financial",
-        "aval_p": "Used every week at the club, in training and in matches.",
+        "aval_p": "Created by Arkaitz Sisniega, the club's strength and conditioning coach. Used every week in training and matches.",
+        "alt_inter": "Inter futsal crest",
         "alt_hero_ipad": "The PULSO timer on an iPad during a match: clock, score and minutes for each player on court",
         "alt_hero_web": "Squad traffic light on the PULSO web app",
-        "q_h": "What PULSO is",
-        "q_p": "Two tools built for the coaching staff of a futsal team. They are sold separately and, together, they talk to each other: what you log on the timer goes to the web app.",
-        "q_crono_t": "The match timer",
-        "q_crono_p": "On the iPad on the bench. You log the match and the report is ready.",
-        "q_crono_l": ["Minutes and rotations for each player", "Each goal with its play and the five on court", "PDF report at the final whistle"],
-        "q_web_t": "The web app",
-        "q_web_p": "Your team's fitness and matches, in one web app.",
-        "q_web_l": ["Load, weight and wellness for every player", "Stats for every match and the whole season", "Scouting for every opponent"],
-        "q_ver": "See more",
-        "q_nota": "All screens on this page are from the demo, with invented players, matches and opponents.",
-        "c_et": "The match timer",
-        "c_h": "You log the match. The report is ready.",
-        "c_p": "Futsal timer and match stats for your bench, on an iPad. No paperwork to copy out after the match.",
-        "c_v": [("Just an iPad", "That is all you need on the bench."), ("No signal needed", "Internet only the first time. Not during the match."), ("Nothing to install", "No app store. Open a link and start.")],
-        "c_caps": [
-            ("02_nuevo", "Set up the match", "Opponent, squad and starting five. The competition sets the half length and extra time."),
-            ("03_directo", "The live match", "Clock, score and fouls at the top. On court: time played by each player. On the bench: rest time. With a player sent off, the bar shows the time left and when he can come back."),
-            ("05_jugador", "Tap a player", "Steal, interception, turnover, shot, foul or card. And the substitution, in the same window. Shown here in Sun mode: a light theme for bright venues."),
-            ("04_gol", "Log a goal", "Scorer, assist and type of play. The players on court are saved automatically, so you have the five for each goal."),
-            ("03b_pj_rival", "Their flying goalkeeper, with one button", "When the opponent plays 5v4, tap «OPP. 5v4». The report counts the shots in that time, with our flying goalkeeper and with each red card, and says when it happened."),
-            ("06_resumen", "The summary, at any moment", "During the match or at half-time: shots for both teams, turnovers and recoveries."),
-            ("09_cronograma", "Match timeline", "Who was on court in each minute, with goals, fouls and shots on top."),
-            ("10_disparos_mapa", "Shot maps", "Where shots come from and where they go in the goal. When you log the match from video."),
-            ("10c_disparos_2t", "At the end: total, 1st or 2nd half", "Every tab of the summary can be seen in total, 1st half only or 2nd half only. Here, the 2nd-half shots."),
-            ("13_totales", "Season totals", "Every match added up, on the iPad itself: the whole season, league only or the matches you choose. With a backup to move it to another one."),
-            ("15_totales_jugador", "Each player, in six tabs", "Summary, attack, defence, goalkeepers, discipline and game states. In total, per match or per 40 minutes."),
+        "qh_h": "What PULSO does",
+        "qh_p": "Four things the coaching staff does every week, in one system. What you log on the timer goes to the web app.",
+        "en_los_dos": "Basic and Premium", "solo_premium": "Premium",
+        "qh": [
+            ("crono", "reloj", "basico", "Match timer",
+             "On the iPad on the bench. You log the match as it is played and, when it ends, the report is already done.",
+             ["Minutes and rotations for each player, live", "Goals with the move and the five on court", "No signal and nothing to install: open an address and go"],
+             "img/{L}/crono_09_cronograma.webp", "ipad"),
+            ("estadisticas", "papel", "basico", "Stats and reports",
+             "Every match and the whole season, on the web. The match report as a PDF with one button.",
+             ["Shots, turnovers, recoveries and fouls, for and against", "Where shots come from and which part of the goal they go to", "Season totals, player by player"],
+             "img/{L}/web_24_zonas_partido.webp", "web"),
+            ("carga", "pulso", "premium", "Player load and status",
+             "Who is fresh and who to look at first, on a single screen.",
+             ["Training load: perceived exertion × minutes", "Wellness and weight, answered by the players on their phones", "Squad traffic light and a profile for each player"],
+             "img/{L}/web_01_semaforo.webp", "web"),
+            ("scouting", "lupa", "premium", "Opponent scouting",
+             "The opponent, before the match: how they score, who shoots and where.",
+             ["How each opponent scores: wing, corner, counter-attack, 5v4…", "Penalties and 10-metre kicks: who shoots, who saves and where", "Opponent report as a PDF before every match"],
+             "img/{L}/web_40_scout_comparativa.webp", "web"),
         ],
-        "c_inf_h": "The match report", "c_inf_s": "One button and you have the PDF",
-        "c_inf": [
-            ("informe_p1", "Front page", "Score, key numbers and stats compared with the opponent. Under each number, its split by half."),
-            ("informe_p2", "Minutes", "By half and in total, player by player."),
-            ("informe_p3", "Each player's numbers", "What each player did in the match, plus the video metrics when logged from video."),
-        ],
-        "c_inf_nota": "Also: a rating for each player, the team with each player on court, goals with their play and the five on court, zone maps, timeline, rotations, groups of four, who was on top minute by minute and the shots with a flying goalkeeper and with red cards (and when it happened). Save it as a PDF on the iPad or send it by email or WhatsApp. A match logged live has less data than one logged from video (no zones or duels). The sample report is in Spanish; the report comes in your language.",
-        "c_adapta_t": "Made to suit your team",
-        "c_adapta_p": "The timer's buttons and competitions (half length, extra time, penalty shoot-out) are set up to suit each team. Available in English, Spanish and Italian.",
-        "p_et": "The web app",
-        "p_h": "Your team's fitness and matches. In one web app.",
-        "p_p": "Load, weight and wellness for every player. Stats for every match and the whole season. Scouting for every opponent. On a computer or a phone.",
-        "p_v": [("Objective load", "From the accelerometers the club uses, if any (they are optional). Without a device, Borg × minutes."), ("From the phone", "Players answer before and after training. Nothing to install."), ("The opponent, in detail", "How they score, who takes their penalties and where, and their fly-goalkeeper play.")],
-        "p_fis_h": "Physical performance", "p_fis_s": "Every session, every player",
-        "p_fis": [
-            ("01_semaforo", "The squad traffic light", "One card per player: ACWR, recent load, wellness and weight. The colour tells you who to look at first."),
-            ("02_acwr", "Acute and chronic load (ACWR)", "7-day load against 28-day load, all season, with the risk zones marked."),
-            ("03_ficha", "The player profile", "Traffic light, ACWR, load, wellness and weight, with a quick reading."),
-            ("05_carga_reciente", "Who is carrying the most?", "Each player's recent load against the team average. Plus the week's monotony and strain."),
-            ("11_well_heatmap", "Daily wellness", "Sleep, fatigue, soreness and mood, added up from 4 to 20. Red stands out. Plus weight before and after each session."),
-            ("14_disponibilidad", "Participation and availability", "Available, injured, national team, absent or resting, session by session."),
-        ],
-        "p_par_h": "Matches, season and scouting", "p_par_s": "Every match, every opponent",
-        "p_par": [
-            ("20_partido", "Every match at a glance", "Score, shots, turnovers and recoveries. And the PDF report, with one button."),
-            ("24_zonas_partido", "Zones and goal", "Where goals come from and which part of the goal, for and against."),
-            ("30_pases", "Map of goal passes", "Where each goal pass and each assist starts, and where it ends."),
-            ("25_eficiencia", "The season, player by player", "Goals, assists and on-court +/-, per 40 minutes."),
-            ("40_scout_comparativa", "Opponent scouting", "How each opponent scores, by origin of the goal: side line, corner, counter-attack, 5v4…"),
-            ("44_pen_equipo", "Penalties and 10 metres", "Who shoots, who saves and where. Filtered by club and by player."),
-        ],
-        "p_inf_t": "PDF reports with one button",
-        "p_inf_p": "The match report and, before every match, the opponent report with two separate sheets: one for our goalkeepers and one for our shooters. Everything that comes from the timer can be corrected later on the web app.",
-        "b_h": "Why PULSO",
-        "b_p": "An elite club uses it every week, and it has been refined with what the bench asks for.",
-        "b": [
-            ("banquillo", "Born on the bench", "Designed by the strength and conditioning coach of Inter JP Financial and used at the club, session after session and match after match."),
-            ("papel", "Nothing to copy out", "What you log during the match is already the report. What players answer is already on the web app."),
-            ("pulso", "Decisions backed by data", "The traffic light shows who to look at first: load, wellness and weight on one screen."),
-            ("lupa", "The opponent, before the match", "How they score, who shoots and where, and how their goalkeeper sets up."),
-            ("ajustes", "Tailored to your club", "Buttons, competitions, crest, colours and language (English, Spanish or Italian)."),
-            ("escudo", "Your data, kept safe", "We look after it, in line with the GDPR. Each team has its own access."),
-        ],
+        "qh_nota": "All screenshots come from the demo, with invented players, matches and opponents.",
         "f_h": "How it works",
-        "f_p": "Three steps. You tell us about your club and we get everything ready.",
+        "f_p": "Three steps and nothing to write up afterwards.",
         "f": [
-            ("Club sign-up", "Send us the basics: crest, colours, squad, competitions and who will use it. Choose the timer, the web app or both."),
-            ("We set it up", "We configure your timer and your web app, load your squad and train whoever is going to use it."),
-            ("Your club uses it", "From the first match and the first session. Any question or change, just tell us and we adjust it."),
+            ("ipad", "The club uses the timer on the iPad", "On the bench, during the match. No signal needed: the iPad keeps everything."),
+            ("servidor", "The data is saved on the server", "As soon as the iPad is online, the match is saved on our server. If an iPad breaks, nothing is lost."),
+            ("pantalla", "The coaching staff sees it on their web app", "On a computer or a phone, each person with their own login: stats, reports and, with Premium, load and scouting."),
         ],
-        "f_cust_t": "We look after the data",
-        "f_cust_p": "We handle the club's data in line with the GDPR (General Data Protection Regulation). Each team has its own password and only sees its own data.",
-        "k_h": "Contact us",
-        "k_p": "Tell us about your club and we will show you PULSO. No commitment.",
-        "k_demo_t": "Request access to the demo",
-        "k_demo_p": "Try it with invented data: the timer on your iPad and the web app on a computer or phone. Write to us and we will send you access.",
-        "k_demo_b": "Request demo access",
-        "k_demo_asunto": "PULSO: demo access request",
-        "k_demo_cuerpo": "Hello Arkaitz,\n\nI would like to try the PULSO demo.\n\nClub:\nTeam / category:\nMy role:\nI am interested in: timer / web app / both\n\nThank you.",
-        "k_hab_t": "Let's talk",
-        "k_hab_p": "Write to us and we will get back to you as soon as possible.",
-        "k_correo": "Email us",
+        "f_alta": "To get started, you send us a spreadsheet with your crest, your squad and who will use it. We set everything up and show you how to use it.",
+        "s_h": "Security and data",
+        "s_p": "Your club's data belongs to your club. We store it and look after it.",
+        "s": [
+            ("casa", "Each club in its own space", "Its own web app, its own address and its own data, kept apart from any other club."),
+            ("europa", "Servers in the European Union", "The web app and the match backups are in Germany. We handle data under the GDPR."),
+            ("candado", "Personal login", "Each person logs in with their own email and password. On a new device, we also send them a code by email."),
+            ("salud", "Health data, only for the right people", "Medical data is only seen by the people the club chooses. Opening the details of an injury asks for the password again."),
+        ],
+        "s_web": "This website uses no cookies or analytics and has no forms: if you write to us, it is by email or WhatsApp.",
+        "pq_h": "Plans",
+        "pq_p": "Two plans. The price depends on the club and what it needs: ask us, no strings attached.",
+        "pq": [
+            ("Basic", "For match day", ["Match timer on the iPad", "Match report as a PDF", "Stats for every match on the web", "Season totals, player by player", "Backup of every match on the server"]),
+            ("Premium", "The whole week", ["Everything in Basic", "Training load, wellness and weight", "Injuries and health", "Opponent scouting, penalties and 10-metre kicks", "Calendar, planning and training drills"]),
+        ],
+        "pq_dest": "The most complete",
+        "pq_nota": "Both are tailored to your club: crest, colours and competitions. The timer works in English, Spanish and Italian.",
+        "pq_boton": "Ask for information",
+        "k_h": "Let's talk",
+        "k_p": "Tell us about your club and we will show you PULSO. No strings attached.",
+        "k_demo_t": "Try the demo",
+        "k_demo_p": "An invented club, with its players, matches and opponents, so you can see everything from the inside. Ask for the password and go in.",
+        "k_demo_clave": "Ask for the password",
+        "k_demo_asunto": "PULSO: demo password",
+        "k_demo_cuerpo": "Hello Arkaitz,\n\nI would like to try the PULSO demo.\n\nClub:\nTeam / category:\nMy role:\n\nThank you.",
+        "k_hab_t": "Write or call us",
+        "k_hab_p": "We will get back to you as soon as possible.",
+        "k_correo": "Email",
         "k_correo_asunto": "Information about PULSO",
         "k_correo_cuerpo": "Hello Arkaitz,\n\nI would like some information about PULSO.\n\nClub:\nTeam / category:\n\nThank you.",
         "k_wa": "WhatsApp",
         "k_wa_texto": "Hello Arkaitz, I would like some information about PULSO.",
-        "k_tel": "or call",
-        "k_persona": "Arkaitz Sisniega · Strength and conditioning coach at Inter JP Financial · Expert in training and performance data",
-        "pie": "PULSO · In use at Inter JP Financial",
+        "k_tel": "Phone",
+        "k_persona": "Arkaitz Sisniega · Strength and conditioning coach at Inter JP Financial",
+        "pie": "Created by Arkaitz Sisniega · In use at Inter JP Financial",
         "pie2": "Demo screens, with invented data.",
         "pie_contacto": "Contact",
         "marcas": "The Inter JP Financial crest only shows the club where PULSO is used. PULSO is an independent project by Arkaitz Sisniega: neither the club nor its sponsor sells or commercially endorses it.",
         "l_aviso": "Legal notice", "l_priv": "Privacy", "f_aviso": "legal-notice.html", "f_priv": "privacy.html", "volver": "Back to the home page",
         "ampliar": "(opens full size)",
-        "desliza": "Swipe to see more →",
+        "e_title": "Log in · PULSO",
+        "e_et": "Club access",
+        "e_h": "Coming soon: personal access for clubs",
+        "e_p": "Very soon, each person at a club will be able to log in here with their own email and password and go straight to their club's web app.",
+        "e_p2": "If your club already uses PULSO, for now keep using your club's address, as before.",
+        "e_volver": "Back to the home page",
     },
 }
 
@@ -401,77 +370,131 @@ Contacto / Contact: {CORREO} · {TELEFONO}
 """
 
 
-def pagina(t):
-    L, p = t["lang"], t["pref"]
-    nav = "".join(f'<a href="#{a}">{escape(n)}</a>' for a, n in t["nav"])
-    es_actual = L == "es"
-    idioma = ('<div class="idioma" role="group" aria-label="Idioma / Language">'
-              + (f'<span aria-current="true" lang="es">ES</span><a href="en/index.html" lang="en" hreflang="en">EN</a>' if es_actual
-                 else f'<a href="../index.html" lang="es" hreflang="es">ES</a><span aria-current="true" lang="en">EN</span>')
-              + '</div>')
-    m_demo = mailto(t["k_demo_asunto"], t["k_demo_cuerpo"])
-    m_info = mailto(t["k_correo_asunto"], t["k_correo_cuerpo"])
-    ventajas = lambda lista: "".join(f'<div class="ventaja"><strong>{escape(a)}</strong><span>{escape(b)}</span></div>' for a, b in lista)
-    lista = lambda xs: "".join(f"<li>{escape(x)}</li>" for x in xs)
-    caps_crono = "".join(figura(f"img/{L}/crono_{n}.webp", a, b, t, "oscura") for n, a, b in t["c_caps"])
-    caps_inf = "".join(figura(f"img/{n}.webp", a, b, t, "doc") for n, a, b in t["c_inf"])
-    caps_fis = "".join(figura(f"img/{L}/web_{n}.webp", a, b, t, "ancha" if n == "03_ficha" else "") for n, a, b in t["p_fis"])
-    caps_par = "".join(figura(f"img/{L}/web_{n}.webp", a, b, t) for n, a, b in t["p_par"])
-    beneficios = "".join(f'<div class="tarjeta"><div class="icono">{icono(i)}</div><h3>{escape(a)}</h3><p>{escape(b)}</p></div>' for i, a, b in t["b"])
-    pasos = "".join(f"<li><h3>{escape(a)}</h3><p>{escape(b)}</p></li>" for a, b in t["f"])
-    url = DOMINIO + ("/" if es_actual else "/en/")
+def selector_idioma(L, href_es, href_en):
+    return ('<div class="idioma" role="group" aria-label="Idioma / Language">'
+            + (f'<span aria-current="true" lang="es">ES</span><a href="{href_en}" lang="en" hreflang="en">EN</a>' if L == "es"
+               else f'<a href="{href_es}" lang="es" hreflang="es">ES</a><span aria-current="true" lang="en">EN</span>')
+            + '</div>')
 
+
+def cabecera(t, inicio, entrar, idioma, nav=""):
+    """Cabecera fija: logo, (menú en ordenador), ES/EN y los botones «Ver demo» y «Entrar», siempre visibles."""
+    return f"""<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="{inicio}" aria-label="PULSO">{LOGO}<span>PULSO</span></a>
+    {f'<nav class="nav" aria-label="{t["menu"]}">{nav}</nav>' if nav else '<span class="hueco"></span>'}
+    <div class="acciones-cab">
+      {idioma}
+      <a class="boton boton-cab boton-cab-1" href="{DEMO_URL}" rel="noopener">{t["ver_demo"]}</a>
+      <a class="boton boton-cab boton-cab-2" href="{entrar}">{icono("entrar")}<span>{t["entrar"]}</span></a>
+    </div>
+  </div>
+</header>"""
+
+
+def cabeza_html(t, titulo, desc, url, p, extra=""):
     return f"""<!doctype html>
-<html lang="{L}">
+<html lang="{t["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(t["title"])}</title>
-<meta name="description" content="{escape(t["desc"])}">
+<title>{escape(titulo)}</title>
+<meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="es" href="{DOMINIO}/">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+<link rel="stylesheet" href="{p}styles.css">
+{extra}</head>"""
+
+
+def pie_html(t, idioma):
+    return f"""<footer class="pie">
+  <div class="envoltura">
+    <span><strong>{t["pie"]}</strong></span>
+    <span>{t["pie2"]}</span>
+    <span class="contacto-pie">{t["pie_contacto"]}: <a href="mailto:{CORREO}">{CORREO}</a> · <a href="tel:{TELEFONO_TEL}">{TELEFONO}</a></span>
+    {idioma}
+    <p class="marcas">{escape(t["marcas"])}</p>
+  </div>
+</footer>"""
+
+
+def pagina(t):
+    L, p = t["lang"], t["pref"]
+    es_actual = L == "es"
+    nav = "".join(f'<a href="#{a}">{escape(n)}</a>' for a, n in t["nav"])
+    idioma = selector_idioma(L, "../index.html", "en/index.html")
+    m_demo = mailto(t["k_demo_asunto"], t["k_demo_cuerpo"])
+    m_info = mailto(t["k_correo_asunto"], t["k_correo_cuerpo"])
+    wa = f"https://wa.me/{WA_NUM}?text={quote(t['k_wa_texto'])}"
+    url = DOMINIO + ("/" if es_actual else "/en/")
+    lista = lambda xs: "".join(f"<li>{escape(x)}</li>" for x in xs)
+
+    bloques = []
+    for i, (clave, ico, paq, tit, txt, items, ruta, marco) in enumerate(t["qh"]):
+        ruta = ruta.format(L=L)
+        foto = img(ruta, tit, p)
+        if marco == "ipad":
+            visual = f'<div class="marco-ipad">{foto}</div>'
+        else:
+            visual = f'<div class="marco-web"><div class="barra"><i></i><i></i><i></i></div>{foto}</div>'
+        chip = (f'<span class="chip chip-basico">{t["en_los_dos"]}</span>' if paq == "basico"
+                else f'<span class="chip chip-premium">{t["solo_premium"]}</span>')
+        bloques.append(f"""<article class="funcion{' invertida' if i % 2 else ''}" id="{clave}">
+      <div class="funcion-texto">
+        <div class="funcion-cab"><div class="icono">{icono(ico)}</div>{chip}</div>
+        <h3>{escape(tit)}</h3>
+        <p>{escape(txt)}</p>
+        <ul class="lista">{lista(items)}</ul>
+      </div>
+      <div class="funcion-visual">{visual}</div>
+    </article>""")
+    funciones = "\n    ".join(bloques)
+
+    pasos = "".join(f'<li><div class="icono">{icono(ic)}</div><h3>{escape(a)}</h3><p>{escape(b)}</p></li>' for ic, a, b in t["f"])
+    seguridad = "".join(f'<div class="tarjeta"><div class="icono">{icono(ic)}</div><h3>{escape(a)}</h3><p>{escape(b)}</p></div>' for ic, a, b in t["s"])
+    paquetes = "".join(
+        f"""<div class="paquete{' destacado' if j == 1 else ''}">
+        {f'<span class="paquete-dest">{t["pq_dest"]}</span>' if j == 1 else ''}
+        <h3>{escape(n)}</h3><p class="paquete-sub">{escape(s)}</p>
+        <ul class="lista">{lista(xs)}</ul>
+      </div>""" for j, (n, s, xs) in enumerate(t["pq"]))
+
+    extra = f"""<link rel="alternate" hreflang="es" href="{DOMINIO}/">
 <link rel="alternate" hreflang="en" href="{DOMINIO}/en/">
 <link rel="alternate" hreflang="x-default" href="{DOMINIO}/">
-<meta name="theme-color" content="#0b2545">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{escape(t["title"])}">
 <meta property="og:description" content="{escape(t["desc"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMINIO}/img/{L}/crono_03_directo.webp">
-<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
-<link rel="stylesheet" href="{p}styles.css">
 <script type="application/ld+json">
 {jsonld(t)}
 </script>
-</head>
+"""
+    botones_portada = f"""<div class="botones">
+        <a class="boton boton-1" href="{DEMO_URL}" rel="noopener">{icono("ojo")}{t["ver_demo"]}</a>
+        <a class="boton boton-2" href="entrar/index.html">{icono("entrar")}{t["entrar"]}</a>
+      </div>"""
+
+    return f"""{cabeza_html(t, t["title"], t["desc"], url, p, extra)}
 <body>
 <a class="salto" href="#contenido">{t["saltar"]}</a>
-<header class="cabecera">
-  <div class="envoltura">
-    <a class="marca" href="#inicio" aria-label="PULSO">{LOGO}<span>PULSO</span></a>
-    <nav class="nav" aria-label="{t["menu"]}">{nav}</nav>
-    <div class="acciones-cab">
-      {idioma}
-      <details class="menu"><summary>{t["menu"]}</summary><nav aria-label="{t["menu"]}">{nav}</nav></details>
-    </div>
-  </div>
-</header>
+{cabecera(t, "#inicio", "entrar/index.html", idioma, nav)}
 
 <main id="contenido">
 <section class="portada" id="inicio">
   <div class="envoltura">
-    <div>
+    <div class="portada-texto">
       <span class="etiqueta">{t["etiqueta"]}</span>
       <h1>{t["h1"]}</h1>
       <p class="entradilla">{escape(t["entradilla"])}</p>
-      <div class="botones">
-        <a class="boton boton-1" href="#contacto">{t["cta1"]}</a>
-        <a class="boton boton-2" href="#como-funciona">{t["cta2"]}</a>
-      </div>
+      {botones_portada}
+      <p class="demo-nota">{t["demo_nota"].format(m=escape(m_demo))}</p>
       <div class="aval">
+        <div class="aval-logos">{img("img/inter.webp", t["alt_inter"], p, "inter")}</div>
         <p><strong>{t["aval_t"]}</strong>{t["aval_p"]}</p>
-        <div class="aval-logos">{img("img/inter.webp", "Escudo de Inter fútbol sala", p, "inter")}</div>
       </div>
     </div>
     <div class="escena">
@@ -481,53 +504,36 @@ def pagina(t):
   </div>
 </section>
 
-<section class="seccion" id="que-es">
+<section class="seccion" id="que-hace">
   <div class="envoltura">
-    <div class="cabeza"><h2>{t["q_h"]}</h2><p>{escape(t["q_p"])}</p></div>
-    <div class="rejilla dos">
-      <div class="tarjeta producto"><div class="icono">{icono("ipad")}</div><h3>{t["q_crono_t"]}</h3><p>{escape(t["q_crono_p"])}</p><ul>{lista(t["q_crono_l"])}</ul><a class="boton boton-2" href="#crono">{t["q_ver"]}</a></div>
-      <div class="tarjeta producto"><div class="icono">{icono("pulso")}</div><h3>{t["q_web_t"]}</h3><p>{escape(t["q_web_p"])}</p><ul>{lista(t["q_web_l"])}</ul><a class="boton boton-2" href="#plataforma">{t["q_ver"]}</a></div>
-    </div>
-    <p class="nota">{t["q_nota"]}</p>
+    <div class="cabeza"><h2>{t["qh_h"]}</h2><p>{escape(t["qh_p"])}</p></div>
+    {funciones}
+    <p class="nota">{t["qh_nota"]}</p>
   </div>
 </section>
 
-<section class="seccion alterna" id="crono">
-  <div class="envoltura">
-    <div class="cabeza"><span class="etiqueta">{t["c_et"]}</span><h2>{t["c_h"]}</h2><p>{escape(t["c_p"])}</p></div>
-    <div class="ventajas">{ventajas(t["c_v"])}</div>
-    <p class="desliza" aria-hidden="true">{t["desliza"]}</p><div class="capturas">{caps_crono}</div>
-    <div class="subtitulo"><h3>{t["c_inf_h"]}</h3><span>{t["c_inf_s"]}</span></div>
-    <p class="desliza" aria-hidden="true">{t["desliza"]}</p><div class="capturas tres">{caps_inf}</div>
-    <p class="nota">{escape(t["c_inf_nota"])}</p>
-    <div class="aviso-adapta"><div class="icono">{icono("ajustes")}</div><div><h3>{t["c_adapta_t"]}</h3><p>{escape(t["c_adapta_p"])}</p></div></div>
-  </div>
-</section>
-
-<section class="seccion" id="plataforma">
-  <div class="envoltura">
-    <div class="cabeza"><span class="etiqueta">{t["p_et"]}</span><h2>{t["p_h"]}</h2><p>{escape(t["p_p"])}</p></div>
-    <div class="ventajas">{ventajas(t["p_v"])}</div>
-    <div class="subtitulo"><h3>{t["p_fis_h"]}</h3><span>{t["p_fis_s"]}</span></div>
-    <p class="desliza" aria-hidden="true">{t["desliza"]}</p><div class="capturas">{caps_fis}</div>
-    <div class="subtitulo"><h3>{t["p_par_h"]}</h3><span>{t["p_par_s"]}</span></div>
-    <p class="desliza" aria-hidden="true">{t["desliza"]}</p><div class="capturas">{caps_par}</div>
-    <div class="aviso-adapta"><div class="icono">{icono("papel")}</div><div><h3>{t["p_inf_t"]}</h3><p>{escape(t["p_inf_p"])}</p></div></div>
-  </div>
-</section>
-
-<section class="seccion alterna" id="por-que">
-  <div class="envoltura">
-    <div class="cabeza"><h2>{t["b_h"]}</h2><p>{escape(t["b_p"])}</p></div>
-    <div class="rejilla tres">{beneficios}</div>
-  </div>
-</section>
-
-<section class="seccion" id="como-funciona">
+<section class="seccion alterna" id="como-funciona">
   <div class="envoltura">
     <div class="cabeza"><h2>{t["f_h"]}</h2><p>{escape(t["f_p"])}</p></div>
     <ol class="pasos">{pasos}</ol>
-    <div class="custodia"><div class="icono">{icono("escudo")}</div><div><h3>{t["f_cust_t"]}</h3><p>{escape(t["f_cust_p"])}</p></div></div>
+    <p class="nota">{escape(t["f_alta"])}</p>
+  </div>
+</section>
+
+<section class="seccion" id="seguridad">
+  <div class="envoltura">
+    <div class="cabeza"><h2>{t["s_h"]}</h2><p>{escape(t["s_p"])}</p></div>
+    <div class="rejilla cuatro">{seguridad}</div>
+    <p class="nota">{escape(t["s_web"])}</p>
+  </div>
+</section>
+
+<section class="seccion alterna" id="paquetes">
+  <div class="envoltura">
+    <div class="cabeza"><h2>{t["pq_h"]}</h2><p>{escape(t["pq_p"])}</p></div>
+    <div class="paquetes">{paquetes}</div>
+    <p class="nota">{escape(t["pq_nota"])}</p>
+    <div class="botones"><a class="boton boton-1" href="{escape(m_info)}">{icono("correo")}{t["pq_boton"]}</a></div>
   </div>
 </section>
 
@@ -538,31 +544,59 @@ def pagina(t):
       <div class="caja">
         <h3>{t["k_demo_t"]}</h3>
         <p>{escape(t["k_demo_p"])}</p>
-        <div class="botones"><a class="boton boton-claro" href="{escape(m_demo)}">{icono("correo")}{t["k_demo_b"]}</a></div>
+        <div class="botones">
+          <a class="boton boton-claro" href="{DEMO_URL}" rel="noopener">{icono("ojo")}{t["ver_demo"]}</a>
+          <a class="boton boton-borde" href="{escape(m_demo)}">{icono("correo")}{t["k_demo_clave"]}</a>
+        </div>
       </div>
       <div class="caja">
         <h3>{t["k_hab_t"]}</h3>
         <p>{escape(t["k_hab_p"])}</p>
         <div class="botones">
           <a class="boton boton-claro" href="{escape(m_info)}">{icono("correo")}{t["k_correo"]}</a>
+          <a class="boton boton-wa" href="{escape(wa)}" rel="noopener">{icono("wa")}{t["k_wa"]}</a>
         </div>
-        <p class="persona">{escape(t["k_persona"])}<br><a href="mailto:{CORREO}" style="color:#fff">{CORREO}</a></p>
+        <p class="persona">{escape(t["k_persona"])}<br>
+          <a href="mailto:{CORREO}">{CORREO}</a> · {t["k_tel"]}: <a href="tel:{TELEFONO_TEL}">{TELEFONO}</a></p>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="pie">
+{pie_html(t, idioma)}
+</body>
+</html>
+"""
+
+
+def pagina_entrar(t):
+    """/entrar provisional («Próximamente»). La fase 2 la sustituye por la puerta de verdad."""
+    L = t["lang"]
+    p = "../" if L == "es" else "../../"
+    idioma = selector_idioma(L, "../../entrar/index.html", "../en/entrar/index.html")
+    url = DOMINIO + ("/entrar/" if L == "es" else "/en/entrar/")
+    m_info = mailto(t["k_correo_asunto"], t["k_correo_cuerpo"])
+    return f"""{cabeza_html(t, t["e_title"], t["e_h"], url, p, '<meta name="robots" content="noindex">' + chr(10))}
+<body>
+{cabecera(t, "../index.html", "index.html", idioma)}
+<main id="contenido" class="entrar">
   <div class="envoltura">
-    <span>{t["pie"]}</span>
-    <span>{t["pie2"]}</span>
-    <span class="contacto-pie">{t["pie_contacto"]}: <a href="mailto:{CORREO}">{CORREO}</a> · <a href="tel:{TELEFONO_TEL}">{TELEFONO}</a></span>
-    {idioma}
-    <p class="marcas">{escape(t["marcas"])}</p>
+    <div class="entrar-caja">
+      <div class="icono">{icono("candado")}</div>
+      <span class="etiqueta">{t["e_et"]}</span>
+      <h1>{escape(t["e_h"])}</h1>
+      <p>{escape(t["e_p"])}</p>
+      <p>{escape(t["e_p2"])}</p>
+      <div class="botones">
+        <a class="boton boton-1" href="../index.html">{icono("casa")}{t["e_volver"]}</a>
+        <a class="boton boton-2" href="{DEMO_URL}" rel="noopener">{icono("ojo")}{t["ver_demo"]}</a>
+      </div>
+      <p class="nota">{t["pie_contacto"]}: <a href="{escape(m_info)}">{CORREO}</a> · <a href="tel:{TELEFONO_TEL}">{TELEFONO}</a></p>
+    </div>
   </div>
-</footer>
-<script>document.querySelectorAll(".menu nav a").forEach(function(a){{a.addEventListener("click",function(){{a.closest("details").removeAttribute("open");}});}});</script>
+</main>
+{pie_html(t, idioma)}
 </body>
 </html>
 """
@@ -696,10 +730,16 @@ FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect wi
            '<polyline points="8,34 22,34 26,28 30,40 35,16 40,48 44,34 56,34" fill="none" stroke="#e63946" '
            'stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>\n')
 
+
 if __name__ == "__main__":
     (RAIZ / "index.html").write_text(pagina(T["es"]), encoding="utf-8")
     (RAIZ / "en").mkdir(exist_ok=True)
     (RAIZ / "en" / "index.html").write_text(pagina(T["en"]), encoding="utf-8")
+    # /entrar: provisional hasta la fase 2 (la puerta de entrada de verdad).
+    (RAIZ / "entrar").mkdir(exist_ok=True)
+    (RAIZ / "entrar" / "index.html").write_text(pagina_entrar(T["es"]), encoding="utf-8")
+    (RAIZ / "en" / "entrar").mkdir(exist_ok=True)
+    (RAIZ / "en" / "entrar" / "index.html").write_text(pagina_entrar(T["en"]), encoding="utf-8")
     (RAIZ / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     (RAIZ / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     for L in ("es", "en"):
@@ -708,4 +748,4 @@ if __name__ == "__main__":
         # for clave in ("aviso", "priv"):
         #     (RAIZ / LEGAL[L][clave][1]).write_text(pagina_legal(T[L], clave), encoding="utf-8")
         pass
-    print("OK: index.html y en/index.html")
+    print("OK: index.html, en/index.html, entrar/ y en/entrar/")

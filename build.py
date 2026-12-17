@@ -137,8 +137,8 @@ T = {
         "s": [
             ("casa", "Cada club, en su espacio", "Su web, su dirección y sus datos, separados de los de cualquier otro club."),
             ("europa", "Servidores en la Unión Europea", "La web y la copia de los partidos están en Alemania. Tratamos los datos conforme al RGPD."),
-            ("candado", "Acceso personal", "Cada persona entra con su correo y su contraseña. Desde un aparato nuevo, le pedimos además un código por correo."),
-            ("salud", "La salud, solo para quien toca", "Los datos médicos solo los ve quien el club decida. Para abrir el detalle de una lesión se vuelve a pedir la contraseña."),
+            ("candado", "Acceso solo para el club", "A la web de cada club solo entra su cuerpo técnico, con contraseña."),
+            ("salud", "La salud, solo para quien toca", "Los datos médicos van aparte y solo los ve quien el club decida."),
         ],
         "s_web": "Esta web no usa cookies ni analítica y no tiene formularios: si nos escribes, es por correo o por WhatsApp.",
         # Paquetes
@@ -234,8 +234,8 @@ T = {
         "s": [
             ("casa", "Each club in its own space", "Its own web app, its own address and its own data, kept apart from any other club."),
             ("europa", "Servers in the European Union", "The web app and the match backups are in Germany. We handle data under the GDPR."),
-            ("candado", "Personal login", "Each person logs in with their own email and password. On a new device, we also send them a code by email."),
-            ("salud", "Health data, only for the right people", "Medical data is only seen by the people the club chooses. Opening the details of an injury asks for the password again."),
+            ("candado", "Access for the club only", "Only the club's coaching staff can enter its web app, with a password."),
+            ("salud", "Health data, only for the right people", "Medical data is kept separate and only seen by the people the club chooses."),
         ],
         "s_web": "This website uses no cookies or analytics and has no forms: if you write to us, it is by email or WhatsApp.",
         "pq_h": "Plans",

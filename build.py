@@ -146,7 +146,7 @@ T = {
         "pq_p": "Dos paquetes. El precio depende del club y de lo que necesite: pregúntanos sin compromiso.",
         "pq": [
             ("Básico", "Para el partido", ["Crono de partido en el iPad", "Informe del partido en PDF", "Estadísticas de cada partido en la web", "Totales de la temporada, jugador a jugador", "Copia de cada partido en el servidor"]),
-            ("Premium", "Todo el día a día", ["Todo lo del Básico", "Carga de entrenamiento, bienestar y peso", "Lesiones y salud", "Scouting de rivales, penaltis y 10 metros", "Calendario, planificación y tareas de entrenamiento"]),
+            ("Premium", "Todo el día a día", ["Todo lo del Básico", "Carga de entrenamiento, bienestar y peso", "Disponibilidad de los jugadores", "Scouting de rivales, penaltis y 10 metros", "Calendario, planificación y tareas de entrenamiento"]),
         ],
         "pq_dest": "El más completo",
         "pq_nota": "Los dos se adaptan a tu club: escudo, colores y competiciones. El crono funciona en castellano, inglés e italiano.",
@@ -242,7 +242,7 @@ T = {
         "pq_p": "Two plans. The price depends on the club and what it needs: ask us, no strings attached.",
         "pq": [
             ("Basic", "For match day", ["Match timer on the iPad", "Match report as a PDF", "Stats for every match on the web", "Season totals, player by player", "Backup of every match on the server"]),
-            ("Premium", "The whole week", ["Everything in Basic", "Training load, wellness and weight", "Injuries and health", "Opponent scouting, penalties and 10-metre kicks", "Calendar, planning and training drills"]),
+            ("Premium", "The whole week", ["Everything in Basic", "Training load, wellness and weight", "Player availability", "Opponent scouting, penalties and 10-metre kicks", "Calendar, planning and training drills"]),
         ],
         "pq_dest": "The most complete",
         "pq_nota": "Both are tailored to your club: crest, colours and competitions. The timer works in English, Spanish and Italian.",
